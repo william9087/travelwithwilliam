@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Destin Airbnb Comparison · Jul 3–5</title>
+<title>Destin Stays · Jul 3–5</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap');
 
@@ -16,9 +16,6 @@
     --muted:#5F7672;
     --muted-light:#9FB3AE;
     --emerald:#1FA77C;
-    --emerald-soft:#E2F3EC;
-    --coral:#E0604A;
-    --coral-soft:#FBE6E0;
     --ceiling:#F2C14E;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -43,59 +40,27 @@
     letter-spacing:-.02em;margin-bottom:18px;
   }
   h1 .accent{color:var(--ceiling)}
-  .meta{
-    display:flex;flex-wrap:wrap;gap:8px 10px;margin-bottom:6px;
-  }
+  .meta{display:flex;flex-wrap:wrap;gap:8px 10px;margin-bottom:34px}
   .chip{
     font-size:12.5px;font-weight:500;color:var(--surface);
     background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
     padding:5px 11px;border-radius:999px;
   }
-  .chip b{color:var(--ceiling);font-weight:600}
 
-  /* Ruler */
-  .ruler-card{
-    background:var(--sea-2);border:1px solid rgba(255,255,255,.08);
-    border-radius:16px;padding:clamp(18px,3vw,28px);margin:28px 0 36px;
-  }
-  .ruler-title{
-    font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--muted-light);margin-bottom:22px;
-  }
-  .ruler-title b{color:var(--ceiling)}
-  .row{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:14px;margin-bottom:14px}
-  .row:last-child{margin-bottom:0}
-  .row .price{
-    font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:15px;
-    color:var(--surface);text-align:right;font-variant-numeric:tabular-nums;
-  }
-  .track{position:relative;height:26px;border-radius:7px;background:rgba(255,255,255,.05);overflow:hidden}
-  .bar{position:absolute;left:0;top:0;bottom:0;border-radius:7px}
-  .bar.ok{background:linear-gradient(90deg,#1FA77C,#2FC793)}
-  .bar.over{background:linear-gradient(90deg,#E0604A,#EC8367)}
-  .ceiling-line{position:absolute;top:-8px;bottom:-8px;width:2px;background:var(--ceiling);z-index:3}
-  .ceiling-flag{
-    position:absolute;top:-26px;transform:translateX(-50%);
-    font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:600;color:var(--ceiling);
-    white-space:nowrap;
-  }
-  .scale{display:flex;justify-content:space-between;margin-top:10px;padding-left:78px}
-  .scale span{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-
-  /* Cards */
+  /* Section label */
   .section-label{
     font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
     color:var(--muted-light);margin-bottom:14px;
   }
+
+  /* Cards */
   .card{
     background:var(--surface);border-radius:14px;padding:20px 22px;margin-bottom:12px;
     border:1px solid var(--surface-line);
     display:grid;grid-template-columns:1fr auto;gap:14px 20px;align-items:center;
     position:relative;overflow:hidden;
   }
-  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px}
-  .card.ok::before{background:var(--emerald)}
-  .card.over::before{background:var(--coral)}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--emerald)}
   .card-main{min-width:0}
   .rank{
     font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:500;
@@ -115,7 +80,6 @@
     display:inline-block;margin-top:11px;font-size:12.5px;font-weight:500;
     color:var(--emerald);text-decoration:none;border-bottom:1px solid transparent;
   }
-  .card.over .link{color:var(--coral)}
   .link:hover{border-bottom-color:currentColor}
 
   .card-right{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
@@ -124,12 +88,7 @@
     line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em;
   }
   .total .cur{font-size:18px;font-weight:500;color:var(--muted);vertical-align:6px;margin-right:1px}
-  .badge{
-    font-size:11.5px;font-weight:600;letter-spacing:.03em;padding:5px 11px;border-radius:999px;
-    white-space:nowrap;
-  }
-  .badge.ok{background:var(--emerald-soft);color:#0E6B4F}
-  .badge.over{background:var(--coral-soft);color:#A23420}
+  .total small{display:block;font-size:11.5px;font-weight:500;color:var(--muted);letter-spacing:0;margin-top:5px}
 
   /* Favorite highlight */
   .card.fav{border-color:rgba(242,193,78,.7);box-shadow:0 0 0 1px rgba(242,193,78,.5),0 8px 24px rgba(242,193,78,.18)}
@@ -157,8 +116,6 @@
   @media(max-width:560px){
     .card{grid-template-columns:1fr;gap:14px}
     .card-right{align-items:flex-start;text-align:left;flex-direction:row;justify-content:space-between;width:100%}
-    .scale{padding-left:0}
-    .row{grid-template-columns:54px 1fr;gap:10px}
   }
 </style>
 </head>
@@ -166,152 +123,92 @@
 <div class="wrap">
 
   <div class="eyebrow">Group trip · 6 guests · Emerald Coast</div>
-  <h1>Six Destin stays,<br>measured against your <span class="accent">$840 ceiling</span>.</h1>
+  <h1>Six Destin stays for the <span class="accent">Jul 4 weekend</span>.</h1>
   <div class="meta">
     <span class="chip">Jul 3–5, 2026 · Fri–Sun · 2 nights</span>
     <span class="chip">6 people</span>
-    <span class="chip">Budget <b>$70</b>/person/night</span>
-    <span class="chip">Cap <b>$840</b> total</span>
+    <span class="chip">Tap a listing to open it on Airbnb</span>
   </div>
 
-  <!-- Budget ruler -->
-  <div class="ruler-card">
-    <div class="ruler-title">All six on one scale — the <b>gold line is your $840 limit</b></div>
+  <div class="section-label">The options · priced low to high</div>
 
-    <div class="row">
-      <div class="price">$628</div>
-      <div class="track">
-        <div class="bar ok" style="width:41.9%"></div>
-        <div class="ceiling-line" style="left:56%"></div>
-        <div class="ceiling-flag" style="left:56%">$840</div>
-      </div>
-    </div>
-    <div class="row">
-      <div class="price">$691</div>
-      <div class="track">
-        <div class="bar ok" style="width:46.1%"></div>
-        <div class="ceiling-line" style="left:56%"></div>
-      </div>
-    </div>
-    <div class="row">
-      <div class="price">$916</div>
-      <div class="track">
-        <div class="bar over" style="width:61.1%"></div>
-        <div class="ceiling-line" style="left:56%"></div>
-      </div>
-    </div>
-    <div class="row">
-      <div class="price">$1,050</div>
-      <div class="track">
-        <div class="bar over" style="width:70%"></div>
-        <div class="ceiling-line" style="left:56%"></div>
-      </div>
-    </div>
-    <div class="row">
-      <div class="price"><span style="color:var(--ceiling)">★</span> $1,124</div>
-      <div class="track">
-        <div class="bar over" style="width:74.9%"></div>
-        <div class="ceiling-line" style="left:56%"></div>
-      </div>
-    </div>
-    <div class="row">
-      <div class="price">$1,435</div>
-      <div class="track">
-        <div class="bar over" style="width:95.7%"></div>
-        <div class="ceiling-line" style="left:56%"></div>
-      </div>
-    </div>
-
-    <div class="scale"><span>$0</span><span>$500</span><span>$1,000</span><span>$1,500</span></div>
-  </div>
-
-  <!-- Cards, best value first -->
-  <div class="section-label">Ranked best value first</div>
-
-  <div class="card ok">
+  <div class="card">
     <div class="card-main">
-      <div class="rank">Your listing 2</div>
-      <h3>Cheapest of the five</h3>
-      <div class="pp"><span class="num">~$52</span><span class="lbl">per person / night · $212 under cap</span></div>
+      <div class="rank">Listing 2</div>
+      <h3>Destin stay</h3>
+      <div class="pp"><span class="num">~$52</span><span class="lbl">per person / night · 6 guests, 2 nights</span></div>
       <a class="link" href="https://www.airbnb.com/rooms/705694404801327537" target="_blank" rel="noopener">Open on Airbnb ↗</a>
     </div>
     <div class="card-right">
-      <div class="total"><span class="cur">$</span>628</div>
-      <div class="badge ok">Fits budget</div>
+      <div class="total"><span class="cur">$</span>628<small>total · 2 nights</small></div>
     </div>
   </div>
 
-  <div class="card ok">
+  <div class="card">
     <div class="card-main">
-      <div class="rank">Your listing 1</div>
-      <h3>Strong second — still has cushion</h3>
-      <div class="pp"><span class="num">~$58</span><span class="lbl">per person / night · $149 under cap</span></div>
+      <div class="rank">Listing 1</div>
+      <h3>Destin stay</h3>
+      <div class="pp"><span class="num">~$58</span><span class="lbl">per person / night · 6 guests, 2 nights</span></div>
       <a class="link" href="https://www.airbnb.com/rooms/1460986557934549271" target="_blank" rel="noopener">Open on Airbnb ↗</a>
     </div>
     <div class="card-right">
-      <div class="total"><span class="cur">$</span>691</div>
-      <div class="badge ok">Fits budget</div>
+      <div class="total"><span class="cur">$</span>691<small>total · 2 nights</small></div>
     </div>
   </div>
 
-  <div class="card over">
+  <div class="card">
     <div class="card-main">
-      <div class="rank">Your listing 5</div>
-      <h3>Slips just over the line at 6 people</h3>
-      <div class="pp"><span class="num">~$76</span><span class="lbl">per person / night · $76 above cap</span></div>
+      <div class="rank">Listing 5</div>
+      <h3>Destin stay</h3>
+      <div class="pp"><span class="num">~$76</span><span class="lbl">per person / night · 6 guests, 2 nights</span></div>
       <a class="link" href="https://www.airbnb.com/rooms/1070995980331925889" target="_blank" rel="noopener">Open on Airbnb ↗</a>
     </div>
     <div class="card-right">
-      <div class="total"><span class="cur">$</span>916</div>
-      <div class="badge over">Over by $76</div>
+      <div class="total"><span class="cur">$</span>916<small>total · 2 nights</small></div>
     </div>
   </div>
 
-  <div class="card over">
+  <div class="card">
     <div class="card-main">
-      <div class="rank">Your listing 3</div>
-      <h3>Well over budget</h3>
-      <div class="pp"><span class="num">~$88</span><span class="lbl">per person / night · $210 above cap</span></div>
+      <div class="rank">Listing 3</div>
+      <h3>Destin stay</h3>
+      <div class="pp"><span class="num">~$88</span><span class="lbl">per person / night · 6 guests, 2 nights</span></div>
       <a class="link" href="https://www.airbnb.com/rooms/787963874501144171" target="_blank" rel="noopener">Open on Airbnb ↗</a>
     </div>
     <div class="card-right">
-      <div class="total"><span class="cur">$</span>1,050</div>
-      <div class="badge over">Over by $210</div>
+      <div class="total"><span class="cur">$</span>1,050<small>total · 2 nights</small></div>
     </div>
   </div>
 
-  <div class="card over fav">
+  <div class="card fav">
     <div class="card-main">
-      <div class="rank">Your listing 6</div>
+      <div class="rank">Listing 6</div>
       <div class="fav-tag">★ William's favorite</div>
-      <h3>The one I love — but it's over budget</h3>
-      <div class="pp"><span class="num">~$94</span><span class="lbl">per person / night · $284 above cap</span></div>
+      <h3>The one I'm rooting for</h3>
+      <div class="pp"><span class="num">~$94</span><span class="lbl">per person / night · 6 guests, 2 nights</span></div>
       <a class="link" href="https://www.airbnb.com/rooms/1414516672740535441?adults=6&check_in=2026-07-03&check_out=2026-07-05" target="_blank" rel="noopener">Open on Airbnb ↗</a>
     </div>
     <div class="card-right">
-      <div class="total"><span class="cur">$</span>1,124</div>
-      <div class="badge over">Over by $284</div>
+      <div class="total"><span class="cur">$</span>1,124<small>total · 2 nights</small></div>
     </div>
   </div>
 
-  <div class="card over">
+  <div class="card">
     <div class="card-main">
-      <div class="rank">Your listing 4</div>
-      <h3>Far above budget</h3>
-      <div class="pp"><span class="num">~$120</span><span class="lbl">per person / night · $595 above cap</span></div>
+      <div class="rank">Listing 4</div>
+      <h3>Destin stay</h3>
+      <div class="pp"><span class="num">~$120</span><span class="lbl">per person / night · 6 guests, 2 nights</span></div>
       <a class="link" href="https://www.airbnb.com/rooms/1257945168028356535" target="_blank" rel="noopener">Open on Airbnb ↗</a>
     </div>
     <div class="card-right">
-      <div class="total"><span class="cur">$</span>1,435</div>
-      <div class="badge over">Over by $595</div>
+      <div class="total"><span class="cur">$</span>1,435<small>total · 2 nights</small></div>
     </div>
   </div>
 
   <div class="notes">
-    <h4>Two things to verify before booking</h4>
-    <p><b>Are these all-in totals?</b> Airbnb often shows the nightly subtotal first and adds cleaning, service fees, and ~12% Florida lodging tax at checkout. With 6 people the cap drops to $840, so only the $628 and $691 picks fit — and they have the most room to absorb fees. The $916 home is already $76 over before fees even land.</p>
-    <p><b>Confirm the 2-night stay is allowed.</b> Over the July 4th weekend many homes require 5–7 nights. Check that each listing actually accepts Fri–Sun before you get attached to it.</p>
-    <p>No map here on purpose: Airbnb hides each home's exact address until you book, so any pins would be approximate guesses rather than real locations.</p>
+    <h4>Good to know</h4>
+    <p><b>Prices may not be all-in.</b> Airbnb often shows the nightly subtotal first and adds cleaning, service fees, and ~12% Florida lodging tax at checkout — so the final total can land a bit higher than what's shown here.</p>
+    <p><b>Confirm the 2-night stay is allowed.</b> Over the July 4th weekend many homes require 5–7 nights. Check that each listing actually accepts Fri–Sun before getting attached to it.</p>
   </div>
 
 </div>
