@@ -131,6 +131,16 @@
   .badge.ok{background:var(--emerald-soft);color:#0E6B4F}
   .badge.over{background:var(--coral-soft);color:#A23420}
 
+  /* Favorite highlight */
+  .card.fav{border-color:rgba(242,193,78,.7);box-shadow:0 0 0 1px rgba(242,193,78,.5),0 8px 24px rgba(242,193,78,.18)}
+  .card.fav::before{background:var(--ceiling)}
+  .fav-tag{
+    display:inline-flex;align-items:center;gap:5px;font-family:'Space Grotesk',sans-serif;
+    font-size:11px;font-weight:600;letter-spacing:.04em;color:#8A6B16;
+    background:rgba(242,193,78,.22);border:1px solid rgba(242,193,78,.55);
+    padding:3px 10px;border-radius:999px;margin-bottom:9px;
+  }
+
   /* Footnotes */
   .notes{
     margin-top:30px;padding:20px 22px;border-radius:14px;
@@ -156,7 +166,7 @@
 <div class="wrap">
 
   <div class="eyebrow">Group trip · 6 guests · Emerald Coast</div>
-  <h1>Five Destin stays,<br>measured against your <span class="accent">$840 ceiling</span>.</h1>
+  <h1>Six Destin stays,<br>measured against your <span class="accent">$840 ceiling</span>.</h1>
   <div class="meta">
     <span class="chip">Jul 3–5, 2026 · Fri–Sun · 2 nights</span>
     <span class="chip">6 people</span>
@@ -166,7 +176,7 @@
 
   <!-- Budget ruler -->
   <div class="ruler-card">
-    <div class="ruler-title">All five on one scale — the <b>gold line is your $840 limit</b></div>
+    <div class="ruler-title">All six on one scale — the <b>gold line is your $840 limit</b></div>
 
     <div class="row">
       <div class="price">$628</div>
@@ -194,6 +204,13 @@
       <div class="price">$1,050</div>
       <div class="track">
         <div class="bar over" style="width:70%"></div>
+        <div class="ceiling-line" style="left:56%"></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="price"><span style="color:var(--ceiling)">★</span> $1,124</div>
+      <div class="track">
+        <div class="bar over" style="width:74.9%"></div>
         <div class="ceiling-line" style="left:56%"></div>
       </div>
     </div>
@@ -260,6 +277,20 @@
     <div class="card-right">
       <div class="total"><span class="cur">$</span>1,050</div>
       <div class="badge over">Over by $210</div>
+    </div>
+  </div>
+
+  <div class="card over fav">
+    <div class="card-main">
+      <div class="rank">Your listing 6</div>
+      <div class="fav-tag">★ William's favorite</div>
+      <h3>The one I love — but it's over budget</h3>
+      <div class="pp"><span class="num">~$94</span><span class="lbl">per person / night · $284 above cap</span></div>
+      <a class="link" href="https://www.airbnb.com/rooms/1414516672740535441?adults=6&check_in=2026-07-03&check_out=2026-07-05" target="_blank" rel="noopener">Open on Airbnb ↗</a>
+    </div>
+    <div class="card-right">
+      <div class="total"><span class="cur">$</span>1,124</div>
+      <div class="badge over">Over by $284</div>
     </div>
   </div>
 
