@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Destin Airbnb Comparison · Jul 3–5</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap');
+
+  :root{
+    --sea:#0B2B2B;
+    --sea-2:#103A38;
+    --surface:#F3EEE4;
+    --surface-line:#E3DACA;
+    --ink:#14201F;
+    --muted:#5F7672;
+    --muted-light:#9FB3AE;
+    --emerald:#1FA77C;
+    --emerald-soft:#E2F3EC;
+    --coral:#E0604A;
+    --coral-soft:#FBE6E0;
+    --ceiling:#F2C14E;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--sea);
+    color:var(--ink);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    padding:clamp(16px,4vw,48px);
+  }
+  .wrap{max-width:880px;margin:0 auto}
+
+  /* Header */
+  .eyebrow{
+    font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--muted-light);margin-bottom:14px;
+  }
+  h1{
+    font-family:'Space Grotesk',sans-serif;font-weight:700;
+    font-size:clamp(28px,6vw,44px);line-height:1.05;color:var(--surface);
+    letter-spacing:-.02em;margin-bottom:18px;
+  }
+  h1 .accent{color:var(--ceiling)}
+  .meta{
+    display:flex;flex-wrap:wrap;gap:8px 10px;margin-bottom:6px;
+  }
+  .chip{
+    font-size:12.5px;font-weight:500;color:var(--surface);
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+    padding:5px 11px;border-radius:999px;
+  }
+  .chip b{color:var(--ceiling);font-weight:600}
+
+  /* Ruler */
+  .ruler-card{
+    background:var(--sea-2);border:1px solid rgba(255,255,255,.08);
+    border-radius:16px;padding:clamp(18px,3vw,28px);margin:28px 0 36px;
+  }
+  .ruler-title{
+    font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted-light);margin-bottom:22px;
+  }
+  .ruler-title b{color:var(--ceiling)}
+  .row{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:14px;margin-bottom:14px}
+  .row:last-child{margin-bottom:0}
+  .row .price{
+    font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:15px;
+    color:var(--surface);text-align:right;font-variant-numeric:tabular-nums;
+  }
+  .track{position:relative;height:26px;border-radius:7px;background:rgba(255,255,255,.05);overflow:hidden}
+  .bar{position:absolute;left:0;top:0;bottom:0;border-radius:7px}
+  .bar.ok{background:linear-gradient(90deg,#1FA77C,#2FC793)}
+  .bar.over{background:linear-gradient(90deg,#E0604A,#EC8367)}
+  .ceiling-line{position:absolute;top:-8px;bottom:-8px;width:2px;background:var(--ceiling);z-index:3}
+  .ceiling-flag{
+    position:absolute;top:-26px;transform:translateX(-50%);
+    font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:600;color:var(--ceiling);
+    white-space:nowrap;
+  }
+  .scale{display:flex;justify-content:space-between;margin-top:10px;padding-left:78px}
+  .scale span{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+  /* Cards */
+  .section-label{
+    font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--muted-light);margin-bottom:14px;
+  }
+  .card{
+    background:var(--surface);border-radius:14px;padding:20px 22px;margin-bottom:12px;
+    border:1px solid var(--surface-line);
+    display:grid;grid-template-columns:1fr auto;gap:14px 20px;align-items:center;
+    position:relative;overflow:hidden;
+  }
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px}
+  .card.ok::before{background:var(--emerald)}
+  .card.over::before{background:var(--coral)}
+  .card-main{min-width:0}
+  .rank{
+    font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:500;
+    color:var(--muted);letter-spacing:.04em;margin-bottom:5px;
+  }
+  .card h3{
+    font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:500;color:var(--ink);
+    margin-bottom:9px;letter-spacing:-.01em;
+  }
+  .pp{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+  .pp .num{
+    font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:500;color:var(--ink);
+    font-variant-numeric:tabular-nums;
+  }
+  .pp .lbl{font-size:12.5px;color:var(--muted)}
+  .link{
+    display:inline-block;margin-top:11px;font-size:12.5px;font-weight:500;
+    color:var(--emerald);text-decoration:none;border-bottom:1px solid transparent;
+  }
+  .card.over .link{color:var(--coral)}
+  .link:hover{border-bottom-color:currentColor}
+
+  .card-right{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+  .total{
+    font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;color:var(--ink);
+    line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em;
+  }
+  .total .cur{font-size:18px;font-weight:500;color:var(--muted);vertical-align:6px;margin-right:1px}
+  .badge{
+    font-size:11.5px;font-weight:600;letter-spacing:.03em;padding:5px 11px;border-radius:999px;
+    white-space:nowrap;
+  }
+  .badge.ok{background:var(--emerald-soft);color:#0E6B4F}
+  .badge.over{background:var(--coral-soft);color:#A23420}
+
+  /* Footnotes */
+  .notes{
+    margin-top:30px;padding:20px 22px;border-radius:14px;
+    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);
+  }
+  .notes h4{
+    font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted-light);margin-bottom:12px;
+  }
+  .notes p{font-size:13px;color:#C7D6D2;margin-bottom:9px}
+  .notes p:last-child{margin-bottom:0}
+  .notes b{color:var(--surface);font-weight:600}
+
+  @media(max-width:560px){
+    .card{grid-template-columns:1fr;gap:14px}
+    .card-right{align-items:flex-start;text-align:left;flex-direction:row;justify-content:space-between;width:100%}
+    .scale{padding-left:0}
+    .row{grid-template-columns:54px 1fr;gap:10px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">Group trip · 7 guests · Emerald Coast</div>
+  <h1>Five Destin stays,<br>measured against your <span class="accent">$980 ceiling</span>.</h1>
+  <div class="meta">
+    <span class="chip">Jul 3–5, 2026 · Fri–Sun · 2 nights</span>
+    <span class="chip">7 people</span>
+    <span class="chip">Budget <b>$70</b>/person/night</span>
+    <span class="chip">Cap <b>$980</b> total</span>
+  </div>
+
+  <!-- Budget ruler -->
+  <div class="ruler-card">
+    <div class="ruler-title">All five on one scale — the <b>gold line is your $980 limit</b></div>
+
+    <div class="row">
+      <div class="price">$628</div>
+      <div class="track">
+        <div class="bar ok" style="width:41.9%"></div>
+        <div class="ceiling-line" style="left:65.3%"></div>
+        <div class="ceiling-flag" style="left:65.3%">$980</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="price">$691</div>
+      <div class="track">
+        <div class="bar ok" style="width:46.1%"></div>
+        <div class="ceiling-line" style="left:65.3%"></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="price">$916</div>
+      <div class="track">
+        <div class="bar ok" style="width:61.1%"></div>
+        <div class="ceiling-line" style="left:65.3%"></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="price">$1,050</div>
+      <div class="track">
+        <div class="bar over" style="width:70%"></div>
+        <div class="ceiling-line" style="left:65.3%"></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="price">$1,435</div>
+      <div class="track">
+        <div class="bar over" style="width:95.7%"></div>
+        <div class="ceiling-line" style="left:65.3%"></div>
+      </div>
+    </div>
+
+    <div class="scale"><span>$0</span><span>$500</span><span>$1,000</span><span>$1,500</span></div>
+  </div>
+
+  <!-- Cards, best value first -->
+  <div class="section-label">Ranked best value first</div>
+
+  <div class="card ok">
+    <div class="card-main">
+      <div class="rank">Your listing 2</div>
+      <h3>Cheapest of the five</h3>
+      <div class="pp"><span class="num">~$45</span><span class="lbl">per person / night · $352 under cap</span></div>
+      <a class="link" href="https://www.airbnb.com/rooms/705694404801327537" target="_blank" rel="noopener">Open on Airbnb ↗</a>
+    </div>
+    <div class="card-right">
+      <div class="total"><span class="cur">$</span>628</div>
+      <div class="badge ok">Fits budget</div>
+    </div>
+  </div>
+
+  <div class="card ok">
+    <div class="card-main">
+      <div class="rank">Your listing 1</div>
+      <h3>Strong second — plenty of cushion</h3>
+      <div class="pp"><span class="num">~$49</span><span class="lbl">per person / night · $289 under cap</span></div>
+      <a class="link" href="https://www.airbnb.com/rooms/1460986557934549271" target="_blank" rel="noopener">Open on Airbnb ↗</a>
+    </div>
+    <div class="card-right">
+      <div class="total"><span class="cur">$</span>691</div>
+      <div class="badge ok">Fits budget</div>
+    </div>
+  </div>
+
+  <div class="card ok">
+    <div class="card-main">
+      <div class="rank">Your listing 5</div>
+      <h3>Fits — but the tightest of the three</h3>
+      <div class="pp"><span class="num">~$65</span><span class="lbl">per person / night · only $64 under cap</span></div>
+      <a class="link" href="https://www.airbnb.com/rooms/1070995980331925889" target="_blank" rel="noopener">Open on Airbnb ↗</a>
+    </div>
+    <div class="card-right">
+      <div class="total"><span class="cur">$</span>916</div>
+      <div class="badge ok">Fits budget</div>
+    </div>
+  </div>
+
+  <div class="card over">
+    <div class="card-main">
+      <div class="rank">Your listing 3</div>
+      <h3>Just over the line</h3>
+      <div class="pp"><span class="num">~$75</span><span class="lbl">per person / night · $70 above cap</span></div>
+      <a class="link" href="https://www.airbnb.com/rooms/787963874501144171" target="_blank" rel="noopener">Open on Airbnb ↗</a>
+    </div>
+    <div class="card-right">
+      <div class="total"><span class="cur">$</span>1,050</div>
+      <div class="badge over">Over by $70</div>
+    </div>
+  </div>
+
+  <div class="card over">
+    <div class="card-main">
+      <div class="rank">Your listing 4</div>
+      <h3>Well above budget</h3>
+      <div class="pp"><span class="num">~$103</span><span class="lbl">per person / night · $455 above cap</span></div>
+      <a class="link" href="https://www.airbnb.com/rooms/1257945168028356535" target="_blank" rel="noopener">Open on Airbnb ↗</a>
+    </div>
+    <div class="card-right">
+      <div class="total"><span class="cur">$</span>1,435</div>
+      <div class="badge over">Over by $455</div>
+    </div>
+  </div>
+
+  <div class="notes">
+    <h4>Two things to verify before booking</h4>
+    <p><b>Are these all-in totals?</b> Airbnb often shows the nightly subtotal first and adds cleaning, service fees, and ~12% Florida lodging tax at checkout. If these five are pre-fee, the $916 option could slip past $980 once fees land — the $628 and $691 picks have the most room to absorb that.</p>
+    <p><b>Confirm the 2-night stay is allowed.</b> Over the July 4th weekend many homes require 5–7 nights. Check that each listing actually accepts Fri–Sun before you get attached to it.</p>
+    <p>No map here on purpose: Airbnb hides each home's exact address until you book, so any pins would be approximate guesses rather than real locations.</p>
+  </div>
+
+</div>
+</body>
+</html>
